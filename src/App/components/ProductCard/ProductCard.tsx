@@ -2,16 +2,18 @@ import { Group, Button, Text, Flex, Image, Card, ActionIcon } from '@mantine/cor
 import { IconMinus, IconPlus } from '@tabler/icons-react';
 import { useState } from 'react';
 
-import { useCart } from '@/App/context/CartContext/useCart';
 import CartIcon from '@/App/Icons/cart.svg?react';
 import { type IProduct } from '@/App/models/types';
+import { useTypedDispatch } from '@/App/hooks/storeHooks';
+import { addToCart } from '@/App/store/cartSlice';
 
 interface Props {
     item: IProduct;
 }
 
 export default function ProductCard({ item }: Props) {
-    const { addItem } = useCart();
+    const dispatch=useTypedDispatch()
+
     const [qty, setQty] = useState(1);
     const [name, weight] = item.name.split(' - ');
 
@@ -54,13 +56,13 @@ export default function ProductCard({ item }: Props) {
                         bg="#E7FAEB"
                         c="#3B944E"
                         onClick={() =>
-                            addItem({
+                            dispatch(addToCart({
                                 id: item.id,
                                 name: item.name,
                                 price: item.price,
                                 image: item.image,
-                                quantity: qty,
-                            })
+                                quantity: qty
+                            }))
                         }
                     >
                         Add to Cart

@@ -3,6 +3,9 @@ import { MantineProvider, createTheme } from '@mantine/core';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { Provider } from 'react-redux';
+import { store } from './App/store/store';
+
 import App from '@/App/App';
 
 // Стили библиотеки подключаются ДО собственных, чтобы их можно было переопределить
@@ -26,8 +29,10 @@ if (!container) {
 
 createRoot(container).render(
     <StrictMode>
-        <MantineProvider theme={theme} defaultColorScheme="light">
-            <App />
-        </MantineProvider>
+        <Provider store={store}>
+            <MantineProvider theme={theme} defaultColorScheme="light">
+                <App />
+            </MantineProvider>
+        </Provider>
     </StrictMode>,
 );

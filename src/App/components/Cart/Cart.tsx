@@ -2,15 +2,23 @@ import { Text, Flex, Image, Group, ActionIcon } from '@mantine/core';
 import '@mantine/core/styles.css';
 import { IconMinus, IconPlus } from '@tabler/icons-react';
 
-import { useCart } from '@/App/context/CartContext/useCart';
 import CartEmpty from '@/App/Icons/cartEmpty.svg?react';
 
+import { useTypedSelector, useTypedDispatch } from '@/App/hooks/storeHooks';
+import { incrementQuantity, updateQuantity } from '@/App/store/cartSlice';
+
 export default function Cart() {
-    const { items, total, updateQuantity } = useCart();
+
+    const cartProducts=useTypedSelector((state)=>state.cart.cart)
+    const dispatch=useTypedDispatch()
+
+    const total=cartProducts.reduce(
+        (sum, item)=>sum+item.price*item.quantity, 0
+    )
 
     return (
         <Flex
-            w={items.length === 0 ? 301 : 444}
+            w={cartProducts.length === 0 ? 301 : 444}
             mih={250}
             mah={400}
             direction="column"
@@ -20,7 +28,7 @@ export default function Cart() {
             p="md"
             gap="sm"
         >
-            {items.length === 0 ? (
+            {cartProducts.length === 0 ? (
                 <Flex justify="center" align="center" direction="column" mt="lg">
                     <CartEmpty />
                     <Text c="#868E96" fz={16} fw={400} mt="lg">
@@ -29,7 +37,7 @@ export default function Cart() {
                 </Flex>
             ) : (
                 <Flex direction="column" gap="xs" style={{ flex: 1, overflowY: 'auto' }}>
-                    {items.map((item) => {
+                    {cartProducts.map((item) => {
                         const [name, weight] = item.name.split(' - ');
 
                         return (
@@ -64,7 +72,7 @@ export default function Cart() {
                                                 bg="#DEE2E6"
                                                 c="black"
                                                 onClick={() =>
-                                                    updateQuantity(item.id, item.quantity - 1)
+                                                    dispatch(updateQuantity(item.id))
                                                 }
                                             >
                                                 <IconMinus height={12} width={12} />
@@ -78,7 +86,7 @@ export default function Cart() {
                                                 bg="#DEE2E6"
                                                 c="black"
                                                 onClick={() =>
-                                                    updateQuantity(item.id, item.quantity + 1)
+                                                    dispatch(incrementQuantity(item.id))
                                                 }
                                             >
                                                 <IconPlus height={12} width={12} />

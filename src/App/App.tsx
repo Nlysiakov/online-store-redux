@@ -5,7 +5,9 @@ import '@mantine/core/styles.css';
 
 import Container from '@/App/components/ContainerCard/ContainerCard';
 import Header from '@/App/components/Header/Header';
-import { CartProvider } from '@/App/context/CartContext/CartProvider';
+
+
+
 
 /**
  * Стартовая заглушка
@@ -26,7 +28,6 @@ import { CartProvider } from '@/App/context/CartContext/CartProvider';
 
 export default function App() {
     return (
-        <CartProvider>
             <AppShell header={{ height: 59 }} bg="#F3F5FA" mx="auto">
                 <AppShell.Header>
                     <Header />
@@ -36,6 +37,5 @@ export default function App() {
                     <Container />
                 </AppShell.Main>
             </AppShell>
-        </CartProvider>
     );
 }

@@ -3,12 +3,14 @@ import { useState } from 'react';
 
 import '@mantine/core/styles.css';
 import Cart from '@/App/components/Cart/Cart';
-import { useCart } from '@/App/context/CartContext/useCart';
 import CartIcon from '@/App/Icons/cartWhite.svg?react';
+
+import { useTypedSelector } from '@/App/hooks/storeHooks';
 
 export default function Header() {
     const [openCart, setOpenCart] = useState(false);
-    const { items } = useCart();
+
+    const cartProducts=useTypedSelector((state)=>state.cart.cart)
 
     const handleCartState = () => {
         setOpenCart((prev) => !prev);
@@ -61,7 +63,7 @@ export default function Header() {
                                 onClick={handleCartState}
                                 rightSection={<CartIcon />}
                             >
-                                {items.length > 0 && (
+                                {cartProducts.length > 0 && (
                                     <Box
                                         pos={'relative'}
                                         w={20}
@@ -79,7 +81,7 @@ export default function Header() {
                                             fz={23}
                                             c="black"
                                         >
-                                            {items.length}
+                                            {cartProducts.length}
                                         </Box>
                                     </Box>
                                 )}
